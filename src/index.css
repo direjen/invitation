@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-ivory: #FAF6EE;
+  --color-alabaster: #FFFDF9;
+  --color-parchment: #F3ECE0;
+  --color-limestone: #E8DEC9;
+  --color-gold-pale: #E8D5A7;
+  --color-gold: #C29B4D;
+  --color-gold-deep: #8A6522;
+  --color-ink: #241C14;
+  --color-ink-soft: #56483A;
+  --color-ink-muted: #7C6E5F;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF6EE;
+    color: #241C14;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FAF6EE;
+    background-image:
+      radial-gradient(circle at 14% 12%, rgba(232, 213, 167, 0.24) 0%, transparent 44%),
+      radial-gradient(circle at 86% 32%, rgba(194, 155, 77, 0.13) 0%, transparent 48%),
+      radial-gradient(circle at 50% 88%, rgba(232, 222, 201, 0.48) 0%, transparent 56%);
+  }
+
+  :focus-visible {
+    outline: 2px solid #8A6522;
+    outline-offset: 3px;
+  }
+}
+
+@keyframes goldShimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  42%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+.shimmer-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 253, 249, 0.42),
+    transparent
+  );
+  animation: goldShimmerSweep 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .shimmer-sweep::after {
+    animation: none;
+    display: none;
+  }
+}
